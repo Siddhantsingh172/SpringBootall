@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: notification-service
+
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+# ✅ Swagger Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

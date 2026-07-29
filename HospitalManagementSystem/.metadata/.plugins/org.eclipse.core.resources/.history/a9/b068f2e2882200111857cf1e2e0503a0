@@ -1,0 +1,22 @@
+package com.cg.publisher;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.stereotype.Service;
+
+import com.cg.dto.AppointmentEvent;
+
+@Service
+public class AppointmentPublisher {
+
+    @Autowired
+    private RabbitTemplate rabbitTemplate;
+
+    public void sendEvent(AppointmentEvent event) {
+        rabbitTemplate.convertAndSend(
+                "hospital.exchange",
+                "appointment.created",
+                event
+        );
+    }
+}

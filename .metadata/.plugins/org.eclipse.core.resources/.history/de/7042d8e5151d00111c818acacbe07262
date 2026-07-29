@@ -1,0 +1,11 @@
+server:
+  port: 7777
+spring:
+  application:
+    name: springconfigserver
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Siddhantsingh172/Siddhant_cg_microservices.git
+            clone-on-start:true

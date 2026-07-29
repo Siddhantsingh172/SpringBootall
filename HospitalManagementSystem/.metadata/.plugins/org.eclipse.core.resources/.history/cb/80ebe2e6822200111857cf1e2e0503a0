@@ -1,0 +1,5 @@
+package com.cg.publisher;
+
+public class AppointmentPublisher {
+
+}

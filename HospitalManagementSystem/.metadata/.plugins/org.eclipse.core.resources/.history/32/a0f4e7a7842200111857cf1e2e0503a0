@@ -1,0 +1,16 @@
+package com.cg.dto;
+
+import lombok.*;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AppointmentEvent {
+
+    private String event;
+    private String patientId;
+    private String doctorId;
+    private String date;
+	
+    
+}

@@ -1,0 +1,29 @@
+package com.cg.consumer;
+
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.stereotype.Component;
+
+@Component
+public class NotificationConsumer {
+
+    @RabbitListener(queues = "appointment.queue")
+    public void appointmentListener(Object msg) {
+        System.out.println("\n📅 APPOINTMENT EVENT RECEIVED");
+        System.out.println(msg);
+        System.out.println("📧 Email sent for Appointment!\n");
+    }
+
+    @RabbitListener(queues = "billing.queue")
+    public void billingListener(Object msg) {
+        System.out.println("\n💰 BILLING EVENT RECEIVED");
+        System.out.println(msg);
+        System.out.println("📧 Billing notification sent!\n");
+    }
+
+    @RabbitListener(queues = "prescription.queue")
+    public void prescriptionListener(Object msg) {
+        System.out.println("\n💊 PRESCRIPTION EVENT RECEIVED");
+        System.out.println(msg);
+        System.out.println("📧 Prescription notification sent!\n");
+    }
+}

@@ -1,0 +1,111 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+  security:   # 👈 ADD THIS BLOCK HERE
+    user:
+      name: admin
+      password: admin
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            - id: user-service-swagger
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/user-service/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+
+            - id: job-service-swagger
+              uri: lb://JOB-SERVICE
+              predicates:
+                - Path=/job-service/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+
+            - id: application-service-swagger
+              uri: lb://APPLICATION-SERVICE
+              predicates:
+                - Path=/application-service/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+
+            - id: notification-service-swagger
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/notification-service/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+
+            - id: search-service-swagger
+              uri: lb://SEARCH-SERVICE
+              predicates:
+                - Path=/search-service/v3/api-docs/**
+              filters:
+                - StripPrefix=1
+
+            - id: user-service
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/api/users/**
+
+            - id: job-service
+              uri: lb://JOB-SERVICE
+              predicates:
+                - Path=/api/jobs/**
+
+            - id: application-service
+              uri: lb://APPLICATION-SERVICE
+              predicates:
+                - Path=/api/applications/**
+
+            - id: notification-service
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/api/notifications/**
+
+            - id: search-service
+              uri: lb://SEARCH-SERVICE
+              predicates:
+                - Path=/api/search/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+  tracing:
+    sampling:
+      probability: 1.0
+
+management.zipkin.tracing.endpoint: http://localhost:9411/api/v2/spans
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: user-service
+        url: /user-service/v3/api-docs
+      - name: job-service
+        url: /job-service/v3/api-docs
+      - name: application-service
+        url: /application-service/v3/api-docs
+      - name: notification-service
+        url: /notification-service/v3/api-docs
+      - name: search-service
+        url: /search-service/v3/api-docs

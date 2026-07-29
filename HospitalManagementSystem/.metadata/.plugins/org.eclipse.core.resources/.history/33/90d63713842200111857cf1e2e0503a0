@@ -1,0 +1,27 @@
+package com.cg.dto;
+
+import lombok.*;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AppointmentEvent {
+
+    private String event;
+    private String patientId;
+    private String doctorId;
+    private String date;
+	public AppointmentEvent(String event, String patientId, String doctorId, String date) {
+		super();
+		this.event = event;
+		this.patientId = patientId;
+		this.doctorId = doctorId;
+		this.date = date;
+	}
+	public AppointmentEvent() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	
+    
+}

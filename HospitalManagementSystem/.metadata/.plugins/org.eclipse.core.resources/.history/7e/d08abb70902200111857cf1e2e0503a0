@@ -1,0 +1,18 @@
+package com.cg.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+public class Prescription {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String patientId;
+    private String doctorId;
+    private String medicine;
+    private String dosage;
+}
